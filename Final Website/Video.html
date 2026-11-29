@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Please watch to continue</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="video-page">
+
+    <video id="recording" src="assets/recording.mp4" autoplay playsinline></video>
+
+    <script>
+        const loop = Math.min(4, Math.max(1, parseInt(new URLSearchParams(location.search).get('loop'), 10) || 1));
+        const next = 'poem-' + loop + '.html';
+        const clip = document.getElementById('clip');
+
+        clip.onended = () => location.replace(next);
+        clip.onerror = () => location.replace(next);
+        clip.play().catch(() => { clip.muted = true; clip.play().catch(() => { }); });
+    </script>
+</body>
+
+</html>
