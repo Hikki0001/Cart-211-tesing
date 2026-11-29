@@ -201,19 +201,19 @@ body.poem {
 }
 
 body.poem-1 {
-    background-image: url("poem-1.png");
+    background-image: url("assets/poem1.jpg");
 }
 
 body.poem-2 {
-    background-image: url("poem-2.png");
+    background-image: url("");
 }
 
 body.poem-3 {
-    background-image: url("poem-3.png");
+    background-image: url("");
 }
 
 body.poem-4 {
-    background-image: url("poem-4.png");
+    background-image: url("");
 }
 
 /* This will be for the poem so that the it has a bit of a black outline
