@@ -111,7 +111,7 @@ body.desk {
 }
 
 .locked {
-    color: #555555;
+    color: #6a6a6a;
     filter: blur(4px);
     user-select: none;
 }
