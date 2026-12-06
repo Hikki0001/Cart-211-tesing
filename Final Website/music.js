@@ -4,7 +4,7 @@ const MUSIC_FILE = "assets/satie-gymnopedie.mp3";
 
 const music = new Audio(MUSIC_FILE);
 music.loop = true;
-music.volume = 0.6;
+music.volume = 0.4;
 
 // carry on from where the previous page stopped
 const savedTime = parseFloat(sessionStorage.getItem("musicTime"));
