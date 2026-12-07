@@ -205,15 +205,15 @@ body.poem-1 {
 }
 
 body.poem-2 {
-    background-image: url("");
+    background-image: url("assets/poem2.jpg");
 }
 
 body.poem-3 {
-    background-image: url("");
+    background-image: url("assets/poem3.jpg");
 }
 
 body.poem-4 {
-    background-image: url("");
+    background-image: url("assets/poem4.jpg");
 }
 
 /* This will be for the poem so that the it has a bit of a black outline

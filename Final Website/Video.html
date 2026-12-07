@@ -4,15 +4,21 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Please watch to continue</title>
+    <title>Please watch to continue - Consentia</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="video-page">
-
-    <video id="clip" src="assets/recording.mp4" autoplay playsinline></video>
+    <video id="clip" autoplay playsinline></video>
 
     <script>
+        //One video per loop: loop 1 plays the first file, loop 2 the second, and so on.
+        const VIDEO_FILES = [
+            'assets/recording1.mp4',
+            'assets/recording2.mp4',
+            'assets/recording3.mp4',
+            'assets/recording4.mp4'
+        ];
         const loopNumber = Math.min(4, Math.max(1, parseInt(new URLSearchParams(location.search).get('loop'), 10) || 1));
         const nextPage = 'poem-' + loopNumber + '.html';
         const clip = document.getElementById('clip');
@@ -27,7 +33,6 @@
         clip.addEventListener('ended', goToPoem);
         clip.addEventListener('error', goToPoem);
 
-
         clip.addEventListener('timeupdate', function () {
             if (clip.duration && clip.currentTime >= clip.duration - 0.25) {
                 goToPoem();
@@ -40,6 +45,12 @@
             }
         });
 
+        clip.src = VIDEO_FILES[loopNumber - 1];
+
+        clip.play().catch(function () {
+            clip.muted = true;
+            clip.play().catch(function () { });
+        });
     </script>
 </body>
 

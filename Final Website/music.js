@@ -1,13 +1,14 @@
-// doing this for background music
+const DEFAULT_SONG = "assets/satie-gymnopedie.mp3";   // keep the file name you already use for your first song
 
-const MUSIC_FILE = "assets/satie-gymnopedie.mp3";
+const song = document.currentScript.dataset.track || DEFAULT_SONG;
 
-const music = new Audio(MUSIC_FILE);
+const music = new Audio(song);
 music.loop = true;
-music.volume = 0.4;
+music.volume = 0.6;
 
-// carry on from where the previous page stopped
-const savedTime = parseFloat(sessionStorage.getItem("musicTime"));
+// song remembers its own position, so it carries on where it stopped on the last page
+const saveKey = "musicTime:" + song;
+const savedTime = parseFloat(sessionStorage.getItem(saveKey));
 
 if (savedTime) {
     music.addEventListener("loadedmetadata", function () {
@@ -15,6 +16,7 @@ if (savedTime) {
     });
 }
 
+// browsers block sound until the visitor has clicked, tapped or pressed a key
 function startMusic() {
     music.play().catch(function () { });
 }
@@ -25,6 +27,7 @@ music.play().catch(function () {
     document.addEventListener("touchstart", startMusic, { once: true });
 });
 
+// remember the position when leaving the page
 window.addEventListener("pagehide", function () {
-    sessionStorage.setItem("musicTime", music.currentTime);
+    sessionStorage.setItem(saveKey, music.currentTime);
 });
