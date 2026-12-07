@@ -19,16 +19,18 @@ body {
 /* This is to make it look like an old windows pc */
 
 body.desk {
+    background-color: #008080;
     background-image: url("assets/windows.jpg");
-    background-position: 75%;
-    background-size: 100%;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: 75% center;
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 16px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-
 
 .window {
     width: 100%;
