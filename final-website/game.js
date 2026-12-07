@@ -1,5 +1,5 @@
 const ROOM_IMAGE = "assets/background.png";
-const PLAYER_IMAGE = "assets/udosmaller.png";
+const PLAYER_IMAGE = "assets/spriteforproject.png";
 const ITEM_IMAGE = "assets/item.png";
 
 const PLAYER_SIZE = 24;
